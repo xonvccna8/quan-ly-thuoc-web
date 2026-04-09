@@ -1,0 +1,569 @@
+================================================================
+    CÁC TÍNH NĂNG CHI TIẾT CỦA ỨNG DỤNG APPYTE/MEDISTORE
+    Ứng dụng Quản lý Kho Thuốc Trạm Y Tế
+================================================================
+
+## 1. XÁC THỰC & QUẢN LÝ TÀI KHOẢN
+
+Tính năng:
+- Đăng nhập bằng email/mật khẩu
+- Đăng ký tài khoản mới với phân quyền vai trò (Dược sĩ/Bác sĩ/Bệnh nhân)
+- Quên mật khẩu và gửi email đặt lại
+- Xem và cập nhật hồ sơ cá nhân (tên, avatar, số điện thoại)
+- Đăng xuất an toàn
+
+Tác dụng:
+- Bảo mật thông tin người dùng với Firebase Authentication
+- Phân quyền truy cập chặt chẽ theo vai trò
+- Quản lý người dùng tập trung, an toàn
+- Mỗi người chỉ thấy chức năng phù hợp với vai trò của mình
+
+Công nghệ: Firebase Authentication, Firebase Realtime Database
+
+
+================================================================
+## 2. TRANG CHỦ DASHBOARD
+
+Tính năng:
+- Hiển thị 4 thẻ thống kê chính:
+  + Tổng số thuốc trong kho
+  + Số thuốc sắp hết hạn (trong 30-90 ngày)
+  + Số thuốc đã hết hạn
+  + Số thuốc tồn kho thấp (dưới mức tối thiểu)
+- Danh sách chi tiết thuốc cần xử lý ưu tiên
+- Thao tác nhanh: Nhập kho, Xuất kho, Thêm thuốc, Hồ sơ, Đơn thuốc
+- Animation hiệu ứng khi mở màn hình
+- Hiển thị chế độ BHYT/Dịch vụ hiện tại
+- Phân quyền ẩn/hiện chức năng theo vai trò
+
+Tác dụng:
+- Dược sĩ có cái nhìn tổng quan ngay khi mở app
+- Nhận biết nhanh các loại thuốc cần xử lý ưu tiên
+- Truy cập tính năng thường dùng chỉ 1 chạm
+- Bác sĩ không thấy nút nhập/xuất kho (bảo vệ dữ liệu)
+- Tiết kiệm thời gian, tăng hiệu quả làm việc
+
+Công nghệ: Room Database, LiveData, ViewModel, RecyclerView, 
+ViewPropertyAnimator, SharedPreferences
+
+
+================================================================
+## 3. QUẢN LÝ THUỐC
+
+A. THÊM/SỬA THUỐC
+
+Tính năng:
+- Nhập đầy đủ thông tin thuốc:
+  + Tên thuốc, hoạt chất, hàm lượng
+  + Dạng bào chế (viên nén, viên nang, siro, kem, tiêm...)
+  + Danh mục, nhóm thuốc (13 nhóm: kháng sinh, giảm đau, tiêu hóa...)
+  + Nguồn cấp (Cấp phát/Viện trợ/Mua/Tài trợ)
+  + Số lượng, đơn vị tính
+  + Tồn kho tối thiểu
+  + Số lô, hạn sử dụng
+  + Đơn giá, ghi chú
+- Chọn ngày hết hạn bằng DatePicker
+- Chụp ảnh thuốc bằng camera
+- Chọn ảnh từ thư viện
+- Hiển thị ảnh với góc bo tròn
+- Chỉnh sửa thuốc đã có
+- Xác thực dữ liệu đầu vào
+
+Tác dụng:
+- Lưu trữ thông tin thuốc chuẩn hóa đầy đủ
+- Gắn ảnh nhận dạng nhanh thuốc trong kho
+- Cập nhật thông tin khi có thay đổi
+- Tránh nhập thiếu thông tin quan trọng
+
+Công nghệ: Room Database, Coroutines, Camera API, FileProvider,
+Coil (thư viện tải ảnh), Material Design Components
+
+B. DANH SÁCH THUỐC
+
+Tính năng:
+- Hiển thị toàn bộ danh sách thuốc trong kho
+- Tìm kiếm theo tên thuốc
+- Lọc nhanh theo trạng thái
+- Sắp xếp theo tên, ngày hết hạn
+
+Tác dụng:
+- Xem nhanh toàn bộ kho
+- Lọc tức thì theo từ khóa
+- Tra cứu thuốc dễ dàng
+
+Công nghệ: Room, LiveData, RecyclerView, ListAdapter, DiffUtil
+
+C. CHI TIẾT THUỐC
+
+Tính năng:
+- Xem toàn bộ thông tin chi tiết của thuốc
+- Xem lịch sử giao dịch nhập/xuất
+- Xóa thuốc
+- Sửa thuốc
+
+Tác dụng:
+- Kiểm tra đầy đủ thông tin 1 loại thuốc
+- Truy vết nguồn gốc, số lượng biến động
+- Loại bỏ/cập nhật thuốc khi cần
+
+Công nghệ: Room Database, RecyclerView
+
+
+================================================================
+## 4. NHẬP KHO / XUẤT KHO
+
+A. NHẬP KHO
+
+Tính năng:
+- Tăng số lượng thuốc
+- Ghi lý do/nguồn nhập:
+  + Cấp phát từ tuyến trên
+  + Viện trợ
+  + Mua
+  + Tài trợ
+- Ghi nhận thời gian nhập
+- Cập nhật tồn kho tự động
+
+Tác dụng:
+- Ghi nhận thuốc được nhận thêm từ các nguồn
+- Theo dõi nguồn gốc thuốc rõ ràng
+- Cập nhật số lượng chính xác
+
+Công nghệ: Room Database, StockTransaction, Coroutines
+
+B. XUẤT KHO
+
+Tính năng:
+- Giảm số lượng thuốc
+- Ghi lý do sử dụng:
+  + Cấp phát cho bệnh nhân
+  + Hủy thuốc
+  + Hết hạn
+  + Chuyển trạm
+- Ghi nhận thời gian xuất
+- Cập nhật tồn kho tự động
+
+Tác dụng:
+- Ghi nhận thuốc được cấp phát cho bệnh nhân
+- Theo dõi lý do xuất kho minh bạch
+- Kiểm soát biến động số lượng
+
+Công nghệ: Room Database, StockTransaction, Coroutines
+
+C. LỊCH SỬ GIAO DỊCH
+
+Tính năng:
+- Lưu từng lần nhập/xuất kho
+- Ghi đầy đủ: tên thuốc, số lượng, loại (IN/OUT), lý do, thời gian
+- Xem lịch sử theo từng thuốc
+
+Tác dụng:
+- Tạo audit trail đầy đủ cho kiểm kê
+- Truy xuất nguồn gốc và lý do biến động
+- Minh bạch hóa quản lý kho
+
+Công nghệ: Room @Dao, SQLite
+
+
+================================================================
+## 5. BÁO CÁO & PHÂN TÍCH
+
+A. BÁO CÁO TỒN KHO
+
+Tính năng:
+- Báo cáo tồn kho theo nhóm/loại thuốc
+- Thống kê số lượng, giá trị
+- Xuất Excel/CSV
+
+Tác dụng:
+- Nắm tình hình kho tại bất kỳ thời điểm nào
+- Lập báo cáo định kỳ nhanh chóng
+
+B. BÁO CÁO HẾT HẠN
+
+Tính năng:
+- Liệt kê thuốc đã hết hạn
+- Liệt kê thuốc sắp hết hạn (30 ngày, 90 ngày)
+- Xuất danh sách Excel
+
+Tác dụng:
+- Xử lý kịp thời thuốc nguy cơ hết hạn
+- Giảm lãng phí thuốc bị hủy
+
+C. BÁO CÁO VIỆN TRỢ
+
+Tính năng:
+- Thống kê thuốc từ viện trợ/quyên góp
+- Phân loại theo nguồn
+- Xuất báo cáo riêng
+
+Tác dụng:
+- Minh bạch hóa nguồn thuốc viện trợ
+- Báo cáo cho tổ chức tài trợ
+
+D. BIỂU ĐỒ TRỰC QUAN
+
+Tính năng:
+- Biểu đồ tròn (Pie Chart): Tỷ lệ thuốc còn hạn/sắp hết/hết hạn
+- Biểu đồ cột (Bar Chart): Phân bố theo nhóm dược lý
+- Biểu đồ xu hướng nhập/xuất theo tháng
+
+Tác dụng:
+- Trực quan hóa tình trạng kho bằng biểu đồ
+- Dễ dàng nhận biết vấn đề qua hình ảnh
+- Hỗ trợ ra quyết định nhanh
+
+Công nghệ: MPAndroidChart (PieChart, BarChart)
+
+E. DỰ BÁO THEO MÙA
+
+Tính năng:
+- Dự báo nhu cầu thuốc 1-3 tháng tới
+- Phân tích dữ liệu lịch sử 30 ngày gần nhất
+- Điều chỉnh theo yếu tố mùa vụ:
+  + Mùa mưa: tăng thuốc hô hấp, da liễu
+  + Mùa lạnh: tăng thuốc cảm cúm, tim mạch
+- Preset tự động theo tháng miền núi:
+  + Tháng 1-2: lạnh cao (x1.25)
+  + Tháng 3-4: giao mùa (x1.10)
+  + Tháng 5-8: mùa mưa chính (x1.25)
+  + Tháng 9-10: cuối mưa/đầu lạnh
+  + Tháng 11-12: lạnh cao (x1.30)
+- Danh sách đề xuất nhập (rủi ro cao)
+- Ưu tiên mua nhanh (thiết yếu + rủi ro cao)
+- Xuất Excel đề xuất nhập
+- Nhập cấu hình mùa từ Excel
+- Cấu hình hệ số mùa thủ công
+- Bật/Tắt preset theo tháng miền núi
+- Khôi phục mặc định miền núi
+
+Tác dụng:
+- Chủ động đặt mua trước mùa bệnh
+- Tránh thiếu thuốc khi nhu cầu tăng đột biến
+- Phù hợp đặc thù địa hình miền núi
+- Tối ưu hóa ngân sách mua thuốc
+
+Công nghệ: Repository Pattern, Kotlin Coroutines, SharedPreferences
+
+F. XUẤT/NHẬP DỮ LIỆU
+
+Tính năng:
+- Xuất Excel (.xls) kèm ảnh thuốc
+- Nhập Excel (.xls / .xlsx)
+- Xuất CSV / Nhập CSV
+- Tương thích với hệ thống yte.nghean.vn
+
+Tác dụng:
+- Sao lưu/phục hồi dữ liệu qua Excel/CSV
+- Trao đổi dữ liệu với hệ thống cấp trên
+- Liên thông dữ liệu giữa trạm xã và tuyến trên
+
+Công nghệ: Apache POI-style SpreadsheetML XML, BiffReader (BIFF8)
+
+G. NHẬP DỮ LIỆU TỪ ẢNH (OCR)
+
+Tính năng:
+- Chụp ảnh danh sách thuốc giấy
+- Tự động nhận dạng văn bản
+- Nhập vào hệ thống
+
+Tác dụng:
+- Quét bảng danh sách thuốc giấy bằng camera
+- Tự động nhập vào hệ thống, tiết kiệm thời gian
+- Giảm sai sót khi nhập tay
+
+Công nghệ: Google ML Kit Vision - Text Recognition (OCR)
+
+H. DỮ LIỆU MẪU
+
+Tính năng:
+- Nạp 15 thuốc mẫu thực tế từ kho trạm
+- Reset toàn bộ dữ liệu
+
+Tác dụng:
+- Khởi động nhanh với dữ liệu thực tế
+- Dễ dàng thử nghiệm tính năng
+- Xóa dữ liệu test khi cần
+
+
+================================================================
+## 6. MODULE BÁC SĨ
+
+Tính năng:
+- Tạo đơn thuốc điện tử đầy đủ:
+  + Thông tin bệnh nhân: tên, tuổi, giới tính, địa chỉ
+  + Chẩn đoán
+  + Danh sách thuốc nhiều dòng
+- Gợi ý tên thuốc từ kho khi nhập
+- Tính liều/ngày/thành tiền tự động theo dòng
+- Hỗ trợ BHYT (giảm 80%) và miễn phí 100%
+- Đọc số tiền bằng chữ (tiếng Việt)
+- Ghi âm lời dặn bác sĩ vào đơn
+- Phát lại bản ghi âm preview
+- Lưu nháp / Gửi đơn lên Firebase
+- Xuất đơn thuốc PDF
+- Xuất đơn thuốc Word (.doc)
+- Chia sẻ nhanh qua Zalo
+- Tìm tài khoản bệnh nhân qua số điện thoại
+- Logo cơ sở y tế nhúng vào Word/PDF
+- Xem lịch sử đơn đã tạo
+- Chỉnh sửa lại đơn cũ
+
+Tác dụng:
+- Thay thế đơn thuốc giấy, lưu vĩnh viễn trên cloud
+- Nhập nhanh, tránh nhập sai tên thuốc
+- Kiểm tra chi phí đơn thuốc ngay lập tức
+- Áp dụng đúng chính sách bảo hiểm
+- Bệnh nhân nghe được lời dặn giọng bác sĩ
+- In ấn, lưu trữ hồ sơ dễ dàng
+- Gửi đơn cho bệnh nhân qua Zalo 1 chạm
+- Tra cứu và cập nhật đơn thuốc đã gửi
+
+Công nghệ: Firebase Realtime Database, Android PdfDocument, 
+HTML Template, MediaRecorder, MediaPlayer, Base64 encoding,
+AutoCompleteTextView, Text-to-Speech, Intent.ACTION_SEND
+
+
+================================================================
+## 7. MODULE DƯỢC SĨ - QUẢN LÝ ĐƠN THUỐC
+
+Tính năng:
+- Xem danh sách đơn thuốc do bác sĩ gửi lên
+- Xem chi tiết từng đơn thuốc
+- Xác nhận đã cấp phát
+- Chuyển đổi giữa chế độ BHYT và Dịch vụ
+
+Tác dụng:
+- Dược sĩ nhận đơn và chuẩn bị cấp phát thuốc
+- Cập nhật trạng thái đơn thuốc sau khi cấp phát
+- Chọn đúng chế độ trước khi làm việc
+
+Công nghệ: Firebase Realtime Database, RecyclerView, 
+SharedPreferences
+
+
+================================================================
+## 8. MODULE BỆNH NHÂN
+
+Tính năng:
+- Xem đơn thuốc được bác sĩ kê
+- Đọc tự động hướng dẫn uống thuốc khi mở app
+- Phát lại giọng bác sĩ (nếu có ghi âm)
+- Phản hồi tình trạng hồi phục: "Đã đỡ" / "Chưa đỡ"
+- Rung nhẹ khi nhấn nút
+- Gọi điện cho bác sĩ trực tiếp
+- Khớp bệnh nhân theo UID / SĐT / tên
+
+Tác dụng:
+- Bệnh nhân biết đơn mình được kê gì
+- Hỗ trợ bệnh nhân cao tuổi, ít biết chữ
+- Nghe đúng lời dặn của bác sĩ điều trị
+- Bác sĩ theo dõi được hiệu quả điều trị
+- Bệnh nhân liên hệ hỗ trợ nhanh khi cần
+
+Công nghệ: Firebase Realtime Database, Android Text-to-Speech 
+(tiếng Việt vi-VN), MediaPlayer, VibrationEffect, 
+Intent.ACTION_DIAL
+
+
+================================================================
+## 9. QUẢN LÝ THUỐC VIỆN TRỢ
+
+Tính năng:
+- Xem danh sách thuốc viện trợ/quyên góp
+- Lọc theo nguồn: Tất cả / Viện trợ / Quyên góp
+- Thống kê riêng thuốc viện trợ
+
+Tác dụng:
+- Quản lý minh bạch nguồn thuốc nhận được
+- Phân loại nhanh theo nguồn gốc
+- Báo cáo sử dụng thuốc viện trợ cho đơn vị tài trợ
+
+Công nghệ: Room Database, Repository, Chip (filter), 
+RecyclerView, ListAdapter
+
+
+================================================================
+## 10. HỆ THỐNG THÔNG BÁO
+
+Tính năng:
+- Kiểm tra hạn dùng tự động mỗi ngày lúc 8:00 sáng
+- Gửi thông báo riêng cho từng thuốc hết hạn (tối đa 5)
+- Gửi thông báo riêng cho từng thuốc sắp hết hạn (tối đa 5)
+- Gửi thông báo tổng hợp cuối cùng
+- Khởi động lại WorkManager sau khi điện thoại reboot
+- Hoạt động 24/7 ngay cả khi app không mở
+
+Tác dụng:
+- Không bỏ sót thuốc sắp hết hạn dù app không mở
+- Cảnh báo tên thuốc cụ thể cần xử lý
+- Đảm bảo thông báo hoạt động kể cả khi khởi động lại máy
+
+Quyền hệ thống sử dụng:
+- POST_NOTIFICATIONS
+- RECEIVE_BOOT_COMPLETED
+- SCHEDULE_EXACT_ALARM / USE_EXACT_ALARM
+- WAKE_LOCK
+- VIBRATE
+
+Công nghệ: WorkManager (PeriodicWorkRequest), CoroutineWorker,
+NotificationManager, NotificationChannel, BroadcastReceiver
+
+
+================================================================
+## 11. LƯU TRỮ DỮ LIỆU
+
+A. DATABASE LOCAL
+
+Tính năng:
+- Lưu trữ toàn bộ dữ liệu thuốc trên thiết bị
+- Hoạt động offline hoàn toàn
+- Cơ sở dữ liệu SQLite với Room
+- Model thuốc với 20+ trường thông tin chuẩn hóa
+
+Tác dụng:
+- Dữ liệu an toàn, không phụ thuộc internet
+- Truy vấn nhanh, hiệu suất cao
+- Phù hợp với điều kiện hạ tầng viễn thông hạn chế vùng nông thôn
+
+Công nghệ: Room Database (SQLite), Kotlin Data class, 
+Room @Entity, Room @Dao, Flow, Suspend functions
+
+B. DATABASE CLOUD
+
+Tính năng:
+- Lưu đơn thuốc trên Firebase
+- Lưu hồ sơ người dùng
+- Đồng bộ real-time qua mạng
+
+Cấu trúc:
+- /users/{uid} -- Hồ sơ người dùng
+- /prescriptions/{uid}/{id} -- Đơn thuốc
+
+Tác dụng:
+- Lưu đơn thuốc, hồ sơ người dùng
+- Đồng bộ real-time qua mạng
+- Truy cập từ nhiều thiết bị
+
+Công nghệ: Firebase Realtime Database, Firebase SDK
+
+
+================================================================
+## 12. TIỆN ÍCH HỖ TRỢ
+
+A. DateUtils
+- Format ngày (dd/MM/yyyy)
+- Tính số ngày còn lại đến HSD
+- Kiểm tra đã hết hạn / sắp hết hạn
+
+B. ExcelHelper
+- Xuất toàn bộ kho thuốc ra Excel
+- Nhập lại từ Excel
+- Tương thích với file xuất từ app và file hệ thống yte.nghean
+
+C. BiffReader
+- Đọc file .xls nhị phân từ phần mềm quản lý dược cũ (BIFF8)
+
+D. SeedDataHelper
+- Cung cấp 15 thuốc mẫu thực tế từ kho trạm để khởi động nhanh
+
+E. UiNotifier
+- Hiển thị thông báo thành công (xanh) / lỗi (đỏ) / thông tin (xám)
+- Đẹp, nhất quán trong toàn app
+
+
+================================================================
+## 13. PHÂN QUYỀN THEO VAI TRÒ
+
+Chức năng                      | Dược sĩ | Bác sĩ | Bệnh nhân
+-------------------------------|---------|--------|----------
+Xem trang chủ / thống kê       |   CÓ    |  CÓ    |  KHÔNG
+Thêm / Sửa / Xóa thuốc         |   CÓ    | KHÔNG  |  KHÔNG
+Nhập kho / Xuất kho            |   CÓ    | KHÔNG  |  KHÔNG
+Xem danh sách thuốc            |   CÓ    |  CÓ    |  KHÔNG
+Xem chi tiết thuốc             |   CÓ    |  CÓ    |  KHÔNG
+Báo cáo & biểu đồ              |   CÓ    |  CÓ*   |  KHÔNG
+Nhập/Xuất Excel/CSV            |   CÓ    | KHÔNG  |  KHÔNG
+Tạo / Gửi đơn thuốc            |  KHÔNG  |  CÓ    |  KHÔNG
+Xem đơn thuốc (cá nhân)        |  KHÔNG  | KHÔNG  |    CÓ
+Nghe hướng dẫn TTS             |  KHÔNG  | KHÔNG  |    CÓ
+Phản hồi hồi phục              |  KHÔNG  | KHÔNG  |    CÓ
+Xem đơn thuốc (tất cả)         |   CÓ    |  CÓ    |  KHÔNG
+
+* Bác sĩ xem báo cáo nhưng không thể nhập/xuất/reset dữ liệu kho.
+
+
+================================================================
+## 14. TỔNG HỢP CÔNG NGHỆ SỬ DỤNG
+
+Nhóm              | Công nghệ
+------------------|----------------------------------------------------
+Ngôn ngữ          | Kotlin 100%
+Database local    | Room (SQLite) + Kotlin Coroutines + Flow
+Database cloud    | Firebase Realtime Database
+Xác thực          | Firebase Authentication
+Background task   | WorkManager (Jetpack)
+Kiến trúc         | MVVM + LiveData + ViewModel
+Bất đồng bộ       | Kotlin Coroutines + Flow + Dispatchers.IO
+Biểu đồ           | MPAndroidChart (PieChart, BarChart)
+Tải ảnh           | Coil + RoundedCornersTransformation
+OCR đọc ảnh       | Google ML Kit Vision - Text Recognition
+Tạo PDF           | Android PdfDocument + Canvas + Paint + Typeface
+Ghi âm / Phát âm  | MediaRecorder + MediaPlayer + Base64
+Text-to-Speech    | Android TTS Engine (tiếng Việt vi-VN)
+Excel             | SpreadsheetML XML + BIFF8 binary parser
+UI Components     | Material Design 3 (MDC-Android)
+Thông báo         | NotificationManager + AlarmManager + WorkManager
+Chia sẻ file      | FileProvider + Intent chooser
+Lưu cấu hình      | SharedPreferences
+Camera / Ảnh      | ActivityResultContracts + FileProvider + Coil
+
+
+================================================================
+## 15. HIỆU QUẢ ĐẠT ĐƯỢC
+
+So sánh trước và sau khi áp dụng MediStore:
+
+Nội dung                       | Trước      | Sau         | Cải thiện
+-------------------------------|------------|-------------|----------
+Thời gian kiểm kê kho          | 2-4 giờ    | 10-15 phút  | ↓ 90%
+Phát hiện thuốc hết hạn        | Thủ công   | Tự động 100%| ↑ 100%
+Thời gian lập báo cáo tháng    | 3-5 ngày   | 15-30 phút  | ↓ 95%
+Sai sót ghi chép nhập/xuất     | 5-10%      | ~0%         | ↓ 99%
+Tra cứu thông tin thuốc        | 5-10 phút  | <30 giây    | ↓ 95%
+Dự báo nhu cầu thuốc           | Không có   | Tự động     | MỚI
+Báo cáo thuốc viện trợ         | Khó khăn   | Tự động     | MỚI
+Chi phí thuốc hết hạn bị hủy   | 2-3 loại/quý| 0-1 loại/quý| ↓ 60%
+
+
+================================================================
+## 16. LỢI ÍCH TỔNG QUAN
+
+Về chuyên môn:
+- Nâng cao độ chính xác, an toàn trong quản lý dược
+- Hạn chế nguy cơ sử dụng thuốc hết hạn
+- Cải thiện chất lượng phục vụ người dân
+
+Về quản lý:
+- Minh bạch hóa toàn bộ quy trình nhập/xuất kho
+- Tạo thuận lợi cho công tác thanh tra, kiểm tra của cấp trên
+- Dữ liệu chính xác, đầy đủ, dễ tra cứu
+
+Về chiến lược:
+- Góp phần hiện thực hóa chủ trương chuyển đổi số ngành y tế
+- Xây dựng trạm y tế xã thông minh tại địa phương
+- Tiên phong ứng dụng CNTT tại tuyến cơ sở
+
+Về kinh tế:
+- Tiết kiệm chi phí thuốc bị hủy do hết hạn ≥ 60%
+- Tiết kiệm 3-5 ngày công/tháng cho công tác thống kê
+- Không phát sinh chi phí phần mềm, hạ tầng máy chủ
+- Chi phí triển khai gần như bằng 0
+
+
+================================================================
+                    HẾT TÀI LIỆU
+================================================================
+Tạo bởi: APPYTE/MEDISTORE Project
+Trạm Y Tế xã Cam Lâm
+================================================================

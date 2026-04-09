@@ -1,0 +1,472 @@
+================================================================
+         APPYTE - TONG QUAN TINH NANG & CONG NGHE
+         Ung dung Quan ly Kho Thuoc Tram Y Te
+================================================================
+Nen tang  : Android (Kotlin)
+Kien truc : MVVM (Model-View-ViewModel)
+Vai tro   : Duoc sy (Pharmacist) | Bac sy (Doctor) | Benh nhan (Patient)
+================================================================
+
+
+----------------------------------------------------------------
+1. XAC THUC & QUAN LY TAI KHOAN  (ui/auth/)
+----------------------------------------------------------------
+
+[LoginActivity]
+  Tinh nang : Dang nhap email/mat khau, quen mat khau
+  Cong nghe : Firebase Authentication
+  Tac dung  : Xac thuc nguoi dung an toan, gui email dat lai mat khau
+
+[RegisterActivity]
+  Tinh nang : Tao tai khoan moi voi vai tro (Duoc sy/Bac sy/Benh nhan),
+              chon avatar
+  Cong nghe : Firebase Auth + Firebase Realtime Database
+  Tac dung  : Tao ho so nguoi dung, phan quyen vai tro ngay khi dang ky
+
+[ProfileActivity]
+  Tinh nang : Xem / cap nhat ten, avatar
+  Cong nghe : Firebase Realtime Database
+  Tac dung  : Cho phep nguoi dung ca nhan hoa ho so
+
+[AuthService] (Singleton object)
+  Tinh nang : Dang nhap, dang ky, giai quyet vai tro, lay ten/SDT/avatar,
+              dang xuat, rollback neu loi
+  Cong nghe : Firebase Auth + Realtime Database
+  Tac dung  : Trung tam xu ly toan bo logic xac thuc va phan quyen trong app
+
+
+----------------------------------------------------------------
+2. TRANG CHU DASHBOARD  (ui/home/)
+----------------------------------------------------------------
+
+[HomeFragment + HomeViewModel]
+  Tinh nang :
+    - Hien thi 4 the thong ke: Tong thuoc, Sap het han, Het han, Ton kho thap
+    - Danh sach thuoc sap het han / het han / ton kho thap (RecyclerView)
+    - Thao tac nhanh: Nhap kho, Xuat kho, Them thuoc, Ho so, Don thuoc
+    - Animation hieu ung the thong ke khi mo man hinh
+    - Hien thi che do BHYT / Dich vu hien tai
+    - Phan quyen an/hien chuc nang theo vai tro
+
+  Cong nghe :
+    - Room Database + LiveData + ViewModel
+    - RecyclerView + ListAdapter + DiffUtil
+    - ViewPropertyAnimator
+    - PharmacistModeManager + SharedPreferences
+    - AuthService.resolveRole() + Firebase
+
+  Tac dung  :
+    - Duoc sy co cai nhin tong quan ngay khi mo app
+    - Nhan biet nhanh cac loai thuoc can xu ly uu tien
+    - Truy cap tinh nang thuong dung chi 1 cham
+    - Bac sy khong thay nut nhap/xuat kho (bao ve du lieu)
+
+
+----------------------------------------------------------------
+3. QUAN LY THUOC  (ui/add/, ui/list/, ui/detail/)
+----------------------------------------------------------------
+
+[AddMedicineActivity] - Them / Sua thuoc
+  Tinh nang :
+    - Nhap day du thong tin: ten, hoat chat, ham luong, dang bao che,
+      danh muc, nhom, nguon, ton kho toi thieu, so lo, ghi chu
+    - Chon ngay het han bang DatePickerDialog
+    - Chup anh thuoc bang camera
+    - Chon anh tu thu vien
+    - Hien thi anh voi goc bo tron
+    - Chinh sua thuoc da co
+    - Xac thuc du lieu dau vao
+
+  Cong nghe :
+    - Room Database + lifecycleScope (Coroutines)
+    - ActivityResultContracts.TakePicture() + FileProvider
+    - ActivityResultContracts.GetContent()
+    - Coil (thu vien tai anh) + RoundedCornersTransformation
+    - DatePickerDialog + Calendar
+    - TextInputEditText + AutoCompleteTextView + ArrayAdapter (Material Design)
+
+  Tac dung  :
+    - Luu tru thong tin thuoc chuan hoa day du
+    - Gan anh nhan dien nhanh thuoc trong kho
+    - Cap nhat thong tin khi co thay doi
+
+[MedicineListFragment + MedicineAdapter]
+  Tinh nang : Hien thi toan bo danh sach thuoc, tim kiem theo ten
+  Cong nghe : Room + LiveData + RecyclerView + ListAdapter + DiffUtil
+  Tac dung  : Xem nhanh toan bo kho, loc tuc thi theo tu khoa
+
+[MedicineDetailActivity + TransactionAdapter]
+  Tinh nang :
+    - Xem toan bo thong tin chi tiet cua thuoc
+    - Xem lich su giao dich nhap/xuat
+    - Xoa thuoc
+    - Sua thuoc
+
+  Cong nghe : Room Database + RecyclerView
+  Tac dung  :
+    - Kiem tra day du thong tin 1 loai thuoc
+    - Truy vet nguon goc, so luong bien dong
+    - Loai bo / cap nhat thuoc
+
+
+----------------------------------------------------------------
+4. NHAP KHO / XUAT KHO  (ui/stock/)
+----------------------------------------------------------------
+
+[StockInActivity] - Nhap kho
+  Tinh nang : Tang so luong thuoc, ghi ly do / nguon nhap
+  Cong nghe : Room Database + StockTransaction + Coroutines
+  Tac dung  : Ghi nhan thuoc duoc nhan them tu tuyen tren
+
+[StockOutActivity] - Xuat kho
+  Tinh nang : Giam so luong thuoc, ghi ly do su dung
+  Cong nghe : Room Database + StockTransaction + Coroutines
+  Tac dung  : Ghi nhan thuoc duoc cap phat cho benh nhan
+
+[StockTransactionDao]
+  Tinh nang : Luu lich su tung lan nhap/xuat kho
+  Cong nghe : Room @Dao + SQLite
+  Tac dung  : Tao audit trail day du cho kiem ke
+
+
+----------------------------------------------------------------
+5. BAO CAO & PHAN TICH  (ui/report/)
+----------------------------------------------------------------
+
+[ReportFragment]
+  Tinh nang :
+    - Bao cao ton kho theo nhom/loai
+    - Bao cao het han: liet ke thuoc da/sap het han
+    - Bao cao vien tro: thong ke thuoc tu vien tro/quyen gop
+    - Bieu do tron (Pie Chart): ty le thuoc con han/sap het/het han
+    - Bieu do cot (Bar Chart): phan bo theo nhom duoc ly
+    - Du bao nhu cau theo mua (1-3 thang toi)
+    - Preset mien nui tu dong theo thang
+    - Xuat Excel (.xls) kem anh thuoc
+    - Nhap Excel (.xls / .xlsx)
+    - Xuat CSV / Nhap CSV
+    - Nhap du lieu tu anh (OCR)
+    - Nap du lieu mau 15 thuoc thuc te
+    - Reset toan bo du lieu
+    - Chia se bao cao qua cac ung dung
+
+  Cong nghe :
+    - Room Repository + Kotlin Coroutines + Dispatchers.IO
+    - MPAndroidChart (PieChart, BarChart)
+    - Apache POI-style SpreadsheetML XML (ExcelHelper)
+    - BiffReader (doc file .xls nhi phan he thong cu)
+    - Google ML Kit Vision -- Text Recognition (OCR)
+    - ActivityResultContracts.OpenDocument() / GetContent()
+    - MediaStore API (Android 10+ / Android <= 9)
+    - FileProvider
+    - Intent.ACTION_SEND (chia se)
+    - SharedPreferences (luu he so mua)
+
+  Tac dung  :
+    - Nam tinh hinh kho tai bat ky thoi diem nao
+    - Xu ly kip thoi thuoc nguy co het han
+    - Minh bach hoa nguon thuoc vien tro
+    - Truc quan hoa trang thai kho bang bieu do
+    - Chu dong dat mua truoc mua benh nho du bao mua
+    - Phu hop dac thu dia hinh mien nui (preset thang)
+    - Sao luu / phuc hoi du lieu qua Excel/CSV
+    - Quet bang danh sach thuoc giay bang camera, tu dong nhap vao he thong
+    - Khoi dong nhanh voi du lieu thuc te
+
+  [Du bao theo mua - Chi tiet]
+    Tuy chon 1: Xem du bao 1-3 thang
+    Tuy chon 2: Danh sach de xuat nhap (rui ro cao)
+    Tuy chon 3: Uu tien mua nhanh (thiet yeu + rui ro cao)
+    Tuy chon 4: Xuat Excel de xuat nhap
+    Tuy chon 5: Nhap cau hinh mua tu Excel
+    Tuy chon 6: Cau hinh he so mua mua/lanh thu cong
+    Tuy chon 7: Bat/Tat preset theo thang mien nui
+    Tuy chon 8: Khoi phuc mac dinh mien nui
+
+    He so mac dinh mien nui:
+      - Thang 1-2  : lanh cao (x1.25)
+      - Thang 3-4  : giao mua (x1.10)
+      - Thang 5-8  : mua mua chinh (x1.25 mua)
+      - Thang 9-10 : cuoi mua / dau lanh
+      - Thang 11-12: lanh cao (x1.30)
+
+
+----------------------------------------------------------------
+6. MODULE BAC SY  (ui/doctor/)
+----------------------------------------------------------------
+
+[DoctorMainActivity]
+  Tinh nang :
+    - Tao don thuoc dien tu day du: ten BN, tuoi, gioi, dia chi,
+      chan doan, danh sach thuoc nhieu dong
+    - Goi y ten thuoc tu kho khi nhap
+    - Tinh lieu/ngay/thanh tien tu dong theo dong
+    - Ho tro BHYT (giam 80%) va mien phi 100%
+    - Doc so tien bang chu (tieng Viet)
+    - Ghi am loi dan bac sy vao don
+    - Phat lai ban ghi am preview
+    - Luu nhap / Gui don len Firebase
+    - Xuat don thuoc PDF
+    - Xuat don thuoc Word (.doc)
+    - Chia se nhanh qua Zalo
+    - Tim tai khoan benh nhan qua so dien thoai
+    - Logo co so y te nhung vao Word/PDF
+
+  Cong nghe :
+    - Firebase Realtime Database (luu/gui don)
+    - Android PdfDocument + Canvas + Paint + Typeface (tao PDF)
+    - HTML Template + MediaStore (xuat Word)
+    - Intent.ACTION_SEND + package "com.zing.zalo" (Zalo)
+    - MediaRecorder + Base64 encoding (ghi am)
+    - MediaPlayer + Base64 decoding (phat lai)
+    - AutoCompleteTextView + ArrayAdapter (goi y thuoc)
+    - MaterialCheckBox (BHYT / Mien phi)
+    - Chip (sang/trua/chieu/toi)
+    - NumberFormat Locale("vi","VN") (dinh dang tien VND)
+    - Thuat toan doc so tien tieng Viet noi bo
+    - Bitmap + Canvas (logo base64)
+    - ActivityResultContracts.RequestPermission() (quyen micro)
+    - Kotlin Coroutines + Dispatchers.IO
+
+  Tac dung  :
+    - Thay the don thuoc giay, luu vinh vien tren cloud
+    - Nhap nhanh, tranh nhap sai ten thuoc
+    - Kiem tra chi phi don thuoc ngay lap tuc
+    - Ap dung dung chinh sach bao hiem
+    - Benh nhan nghe duoc loi dan giong bac sy
+    - In an, luu tru ho so
+    - Gui don cho benh nhan qua Zalo 1 cham
+
+[DoctorPrescriptionHistoryActivity]
+  Tinh nang : Xem lich su don da tao, chinh sua lai don cu
+  Cong nghe : Firebase Realtime Database + RecyclerView
+  Tac dung  : Tra cuu va cap nhat don thuoc da gui
+
+
+----------------------------------------------------------------
+7. MODULE DUOC SY -- QUAN LY DON THUOC  (ui/pharmacist/)
+----------------------------------------------------------------
+
+[PharmacistPrescriptionActivity]
+  Tinh nang : Xem danh sach don thuoc do bac sy gui len
+  Cong nghe : Firebase Realtime Database + RecyclerView
+  Tac dung  : Duoc sy nhan don va chuan bi cap phat thuoc
+
+[PharmacistPrescriptionDetailActivity]
+  Tinh nang : Xem chi tiet tung don thuoc, xac nhan da cap phat
+  Cong nghe : Firebase update
+  Tac dung  : Cap nhat trang thai don thuoc sau khi cap phat
+
+[PharmacistModeActivity + PharmacistModeManager]
+  Tinh nang : Chuyen doi giua che do BHYT va Dich vu
+  Cong nghe : SharedPreferences
+  Tac dung  : Duoc sy chon dung che do truoc khi lam viec
+
+
+----------------------------------------------------------------
+8. MODULE BENH NHAN  (ui/patient/)
+----------------------------------------------------------------
+
+[PatientMainActivity]
+  Tinh nang :
+    - Xem don thuoc duoc bac sy ke
+    - Doc to huong dan uong thuoc tu dong khi mo app
+    - Phat lai giong bac sy (neu co ghi am)
+    - Phan hoi tinh trang hoi phuc: "Da do" / "Chua do"
+    - Rung nhe khi nhan nut
+    - Goi dien cho bac sy truc tiep
+    - Khop benh nhan theo UID / SDT / ten
+
+  Cong nghe :
+    - Firebase Realtime Database (nhan don thuoc)
+    - Android Text-to-Speech (TTS) -- tieng Viet Locale("vi","VN")
+    - MediaPlayer + Base64 decode (phat giong bac sy)
+    - Firebase updateChildren() (gui phan hoi)
+    - VibrationEffect + VibratorManager (rung)
+    - Intent.ACTION_DIAL + Firebase query (goi dien)
+    - Fuzzy matching logic (SDT + ten)
+
+  Tac dung  :
+    - Benh nhan biet don minh duoc ke gi
+    - Ho tro benh nhan cao tuoi, it biet chu
+    - Nghe dung loi dan cua bac sy dieu tri
+    - Bac sy theo doi duoc hieu qua dieu tri
+    - Benh nhan lien he ho tro nhanh khi can
+
+
+----------------------------------------------------------------
+9. QUAN LY THUOC VIEN TRO  (ui/aid/)
+----------------------------------------------------------------
+
+[AidFragment]
+  Tinh nang :
+    - Xem danh sach thuoc vien tro / quyen gop
+    - Loc theo nguon: Tat ca / Vien tro / Quyen gop
+
+  Cong nghe :
+    - Room Database + Repository
+    - Chip (filter) + RecyclerView + ListAdapter
+
+  Tac dung  :
+    - Quan ly minh bach nguon thuoc nhan duoc
+    - Phan loai nhanh theo nguon goc
+
+
+----------------------------------------------------------------
+10. HE THONG THONG BAO  (notification/)
+----------------------------------------------------------------
+
+[ExpiryCheckWorker]
+  Tinh nang : Kiem tra han dung tu dong moi ngay luc 8:00 sang
+  Cong nghe : WorkManager (PeriodicWorkRequest) + CoroutineWorker
+  Tac dung  : Khong bo sot thuoc sap het han du app khong mo
+
+[ExpiryNotificationManager]
+  Tinh nang :
+    - Gui thong bao rieng cho tung thuoc het han (toi da 5)
+    - Gui thong bao rieng cho tung thuoc sap het han (toi da 5)
+    - Gui thong bao tong hop cuoi cung
+  Cong nghe : NotificationManager + NotificationChannel (Android 8+)
+  Tac dung  : Canh bao ten thuoc cu the can xu ly
+
+[BootReceiver]
+  Tinh nang : Khoi dong lai WorkManager sau khi dien thoai reboot
+  Cong nghe : BroadcastReceiver (BOOT_COMPLETED)
+  Tac dung  : Dam bao thong bao hoat dong ke ca khi khoi dong lai may
+
+  Quyen he thong su dung:
+    - POST_NOTIFICATIONS
+    - RECEIVE_BOOT_COMPLETED
+    - SCHEDULE_EXACT_ALARM / USE_EXACT_ALARM
+    - WAKE_LOCK
+    - VIBRATE
+
+
+----------------------------------------------------------------
+11. LUU TRU DU LIEU  (data/)
+----------------------------------------------------------------
+
+[Medicine.kt]
+  Cong nghe : Kotlin Data class + Room @Entity
+  Mo ta     : Model thuoc voi 20+ truong thong tin chuan hoa:
+              ten, hoat chat, ham luong, dang bao che, danh muc,
+              nhom, nguon, chi tiet nguon, so luong, don vi,
+              ton kho toi thieu, HSD, so lo, muc thiet yeu,
+              mo ta, ghi chu, anh, ma VT, don gia
+
+[MedicineDatabase.kt]
+  Cong nghe : Room Database (SQLite) -- Singleton
+  Tac dung  : Co so du lieu local, an toan, hoat dong offline
+
+[MedicineDao.kt]
+  Cong nghe : Room @Dao + Flow + Suspend functions
+  Cac truy van chinh:
+    - Lay toan bo thuoc (Flow de quan sat real-time)
+    - Tim kiem theo ten
+    - Loc thuoc het han / sap het han (trong 30 ngay)
+    - Loc thuoc ton kho thap (< minStock)
+    - Loc theo nguon (vien tro, quyen gop)
+    - Dem tong, dem theo trang thai
+    - Lay danh sach don gian de goi y khi ke don
+
+[StockTransaction.kt]
+  Cong nghe : Kotlin Data class + Room @Entity
+  Tac dung  : Ghi lai tung lan nhap/xuat: ten thuoc, so luong,
+              loai (IN/OUT), ly do, thoi gian
+
+[MedicineRepository.kt]
+  Cong nghe : Repository Pattern + Kotlin Coroutines + Room + Flow
+  Tac dung  : Trung tam xu ly nghiep vu, tach biet UI va data.
+              Bao gom: CRUD thuoc, bao cao ton kho, bao cao het han,
+              bao cao vien tro, du bao theo mua, xuat/nhap CSV,
+              xuat/nhap Excel, reset du lieu
+
+[Firebase Realtime Database]
+  Cong nghe : Firebase SDK
+  Cau truc  :
+    /users/{uid}            -- Ho so nguoi dung
+    /prescriptions/{uid}/{id} -- Don thuoc
+  Tac dung  : Luu don thuoc, ho so nguoi dung, dong bo real-time qua mang
+
+
+----------------------------------------------------------------
+12. TIEN ICH HO TRO  (util/)
+----------------------------------------------------------------
+
+[DateUtils]
+  Cong nghe : Java Calendar + SimpleDateFormat
+  Tac dung  : Format ngay (dd/MM/yyyy), tinh so ngay con lai den HSD,
+              kiem tra da het han / sap het han
+
+[ExcelHelper]
+  Cong nghe : SpreadsheetML XML (Office 2003 XML, tuong thich .xls)
+  Tac dung  : Xuat toan bo kho thuoc ra Excel, nhap lai tu Excel.
+              Tuong thich voi file xuat tu app va file he thong yte.nghean
+
+[BiffReader]
+  Cong nghe : BIFF8 binary format parser (tu viet)
+  Tac dung  : Doc file .xls nhi phan tu phan mem quan ly duoc cu (BIFF8)
+
+[SeedDataHelper]
+  Cong nghe : Static data (Kotlin object)
+  Tac dung  : Cung cap 15 thuoc mau thuc te tu kho tram de khoi dong nhanh
+
+[UiNotifier]
+  Cong nghe : Material Design Snackbar
+  Tac dung  : Hien thi thong bao thanh cong (xanh) / loi (do) / thong tin (xam)
+              dep, nhat quan trong toan app
+
+
+----------------------------------------------------------------
+13. TONG HOP CONG NGHE SU DUNG
+----------------------------------------------------------------
+
+Nhom              | Cong nghe
+------------------|----------------------------------------------------
+Ngon ngu          | Kotlin 100%
+Database local    | Room (SQLite) + Kotlin Coroutines + Flow
+Database cloud    | Firebase Realtime Database
+Xac thuc          | Firebase Authentication
+Background task   | WorkManager (Jetpack)
+Kien truc         | MVVM + LiveData + ViewModel
+Bat dong bo       | Kotlin Coroutines + Flow + Dispatchers.IO
+Bieu do           | MPAndroidChart (PieChart, BarChart)
+Tai anh           | Coil + RoundedCornersTransformation
+OCR doc anh       | Google ML Kit Vision - Text Recognition
+Tao PDF           | Android PdfDocument + Canvas + Paint + Typeface
+Ghi am / Phat am  | MediaRecorder + MediaPlayer + Base64
+Text-to-Speech    | Android TTS Engine (tieng Viet vi-VN)
+Excel             | SpreadsheetML XML + BIFF8 binary parser
+UI Components     | Material Design 3 (MDC-Android)
+Thong bao         | NotificationManager + AlarmManager + WorkManager
+Chia se file      | FileProvider + Intent chooser
+Luu cau hinh      | SharedPreferences
+Camera / Anh      | ActivityResultContracts + FileProvider + Coil
+
+
+----------------------------------------------------------------
+14. PHAN QUYEN THEO VAI TRO
+----------------------------------------------------------------
+
+Chuc nang                      | Duoc sy | Bac sy | Benh nhan
+-------------------------------|---------|--------|----------
+Xem trang chu / thong ke       |   YES   |  YES   |    NO
+Them / Sua / Xoa thuoc         |   YES   |   NO   |    NO
+Nhap kho / Xuat kho            |   YES   |   NO   |    NO
+Xem danh sach thuoc            |   YES   |  YES   |    NO
+Xem chi tiet thuoc             |   YES   |  YES   |    NO
+Bao cao & bieu do              |   YES   |  YES*  |    NO
+Nhap/Xuat Excel/CSV            |   YES   |   NO   |    NO
+Tao / Gui don thuoc            |    NO   |  YES   |    NO
+Xem don thuoc (ca nhan)        |    NO   |   NO   |   YES
+Nghe huong dan TTS             |    NO   |   NO   |   YES
+Phan hoi hoi phuc              |    NO   |   NO   |   YES
+Xem don thuoc (tat ca)         |   YES   |  YES   |    NO
+
+* Bac sy xem bao cao nhung khong the nhap/xuat/reset du lieu kho.
+
+================================================================
+                    HET TAI LIEU
+================================================================
+Tao boi: APPYTE Project -- Tram Y Te
+================================================================

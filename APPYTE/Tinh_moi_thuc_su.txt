@@ -1,0 +1,40 @@
+TÍNH MỚI THỰC SỰ CỦA GIẢI PHÁP
+
+(So với các ứng dụng quản lý thuốc hiện có trên thị trường)
+
+- Hệ sinh thái 3 vai trò liên thông hoàn chỉnh (Dược sĩ - Bác sĩ - Bệnh nhân): Dược sĩ quản lý kho và cảnh báo tự động; Bác sĩ kê đơn điện tử với ghi âm lời dặn trực tiếp vào đơn; Bệnh nhân nhận đơn, nghe hướng dẫn giọng nói tiếng Việt (TTS), nghe lại giọng bác sĩ, và phản hồi hiệu quả điều trị ngay trên app - tạo vòng chăm sóc khép kín từ kho thuốc đến tay bệnh nhân, chưa có ứng dụng nào tích hợp đầy đủ cả 3 vai trò này.
+
+- Dự báo thông minh theo mùa vụ đặc thù địa phương: Phân tích dữ liệu lịch sử 30 ngày kết hợp hệ số mùa miền núi (mùa mưa tháng 5-8 tăng thuốc hô hấp/da liễu x1.25, mùa lạnh tháng 11-2 tăng thuốc cảm cúm/tim mạch x1.30) để đề xuất danh sách thuốc cần nhập ưu tiên - các app thương mại chỉ cảnh báo tồn kho thấp đơn thuần, không có khả năng dự báo xu hướng theo yếu tố khí hậu địa phương.
+
+- Công nghệ hỗ trợ bệnh nhân vùng miền núi: Ghi âm giọng nói bác sĩ dặn dò (không phải văn bản khô khan), tự động đọc hướng dẫn bằng tiếng Việt, phản hồi "Đã đỡ/Chưa đỡ" để bác sĩ theo dõi từ xa, gọi điện trực tiếp cho bác sĩ - thiết kế đặc biệt cho đối tượng cao tuổi, ít chữ, khó tiếp cận công nghệ, trong khi các app thị trường chỉ tập trung vào quản lý kho cho dược sĩ.
+
+- Tương thích hệ thống địa phương và hoạt động offline: Xuất/nhập Excel theo định dạng chuẩn hệ thống yte.nghean.vn, nhận dạng ảnh (OCR) từ sổ sách giấy, hoạt động 100% offline phù hợp vùng sóng yếu, chi phí triển khai ~200.000đ - các app thương mại thường yêu cầu internet liên tục, không tương thích với hệ thống báo cáo địa phương, và có chi phí bản quyền cao (hàng chục đến trăm triệu đồng).
+
+
+CHI TIẾT 3 VAI TRÒ LIÊN THÔNG:
+
+1. DƯỢC SĨ (Quản lý kho):
+   - Nhập/xuất kho tự động cập nhật tồn
+   - Cảnh báo 24/7: hết hạn, sắp hết hạn (30-90 ngày), tồn kho thấp
+   - Dự báo nhu cầu theo mùa → lập kế hoạch nhập thuốc
+   - Quản lý riêng thuốc viện trợ/tài trợ
+   - Xuất báo cáo Excel tương thích hệ thống Sở Y tế
+   - Xem đơn thuốc bác sĩ kê → chuẩn bị cấp phát
+
+2. BÁC SĨ (Kê đơn điện tử):
+   - Tra cứu tồn kho real-time trước khi kê đơn
+   - Kê đơn điện tử: tự động tính liều/ngày/thành tiền, hỗ trợ BHYT 80%
+   - GHI ÂM lời dặn trực tiếp vào đơn (giọng nói thật của bác sĩ)
+   - Xuất PDF/Word, chia sẻ qua Zalo cho bệnh nhân
+   - Nhận phản hồi "Đã đỡ/Chưa đỡ" từ bệnh nhân → theo dõi hiệu quả điều trị
+   - Xem lịch sử đơn thuốc của bệnh nhân
+
+3. BỆNH NHÂN (Nhận đơn và chăm sóc):
+   - Nhận đơn thuốc điện tử từ bác sĩ (lưu vĩnh viễn trên cloud)
+   - NGHE lại giọng bác sĩ dặn dò (không cần đọc chữ)
+   - TỰ ĐỘNG ĐỌC hướng dẫn uống thuốc bằng tiếng Việt (TTS)
+   - Phản hồi tình trạng "Đã đỡ/Chưa đỡ" → bác sĩ biết và điều chỉnh
+   - Gọi điện trực tiếp cho bác sĩ khi cần hỗ trợ
+   - Lưu trữ lịch sử khám chữa bệnh trên điện thoại
+
+→ Đây là điểm khác biệt CỐT LÕI: Không chỉ là phần mềm quản lý kho đơn thuần, mà là HỆ SINH THÁI CHĂM SÓC SỨC KHỎE HOÀN CHỈNH từ quản lý thuốc → kê đơn → chăm sóc bệnh nhân → phản hồi điều trị, đặc biệt phù hợp với đối tượng người dân miền núi ít tiếp cận công nghệ.

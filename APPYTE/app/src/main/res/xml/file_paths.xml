@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path
+        name="medicine_images"
+        path="Pictures" />
+    <external-files-path
+        name="documents"
+        path="Documents" />
+    <cache-path
+        name="cache"
+        path="." />
+    <!-- Thêm thư mục Download cho Android < 10 -->
+    <external-path
+        name="downloads"
+        path="Download" />
+</paths>

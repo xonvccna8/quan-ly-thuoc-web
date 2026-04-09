@@ -1,0 +1,34 @@
+2.1. Thực trạng trước khi thực hiện sáng kiến
+
+Trước khi triển khai ứng dụng MediStore, công tác quản lý thuốc tại Trạm Y tế được thực hiện hoàn toàn thủ công với nhiều tồn tại:
+
+a) Quản lý kho thuốc thủ công:
+- Toàn bộ thuốc dịch vụ, thuốc cấp cứu, hóa chất được ghi chép bằng sổ sách giấy tờ, dễ xảy ra nhầm lẫn, sai sót và thất lạc thông tin.
+- Không có cơ chế kiểm soát tồn kho tự động; nhân viên phải kiểm tra định kỳ bằng mắt thường.
+- Mỗi lần kiểm kê kho mất từ 4–6 giờ, ảnh hưởng nghiêm trọng đến thời gian khám chữa bệnh cho người dân.
+
+b) Kiểm soát hạn sử dụng:
+- Không có hệ thống cảnh báo tự động về thuốc sắp hết hạn hoặc đã hết hạn.
+- Việc kiểm tra hạn dùng phụ thuộc hoàn toàn vào ý thức và trí nhớ của từng cán bộ y tế.
+- Đã xảy ra tình trạng thuốc bị hết hạn mà không được phát hiện kịp thời, gây lãng phí ngân sách và nguy cơ ảnh hưởng đến an toàn người bệnh.
+
+c) Báo cáo và thống kê:
+- Báo cáo tồn kho, xuất nhập, sử dụng thuốc được lập thủ công tốn nhiều thời gian (trung bình 3–5 ngày công/tháng).
+- Số liệu thiếu chính xác, khó tổng hợp nhanh khi cấp trên yêu cầu đột xuất.
+- Không có dữ liệu số để phân tích xu hướng sử dụng thuốc hoặc dự báo nhu cầu.
+
+d) Kê đơn thuốc và lưu trữ hồ sơ:
+- Đơn thuốc được kê bằng giấy, bút viết tay, dễ nhòe, rách hoặc thất lạc.
+- Bệnh nhân khó lưu trữ lịch sử khám chữa bệnh, đặc biệt là người cao tuổi và trẻ em.
+- Bệnh nhân thường quên lời dặn của bác sĩ về cách dùng thuốc, liều lượng, thời gian uống.
+- Không có cơ chế theo dõi hiệu quả điều trị và phản hồi từ bệnh nhân.
+
+e) Hạ tầng công nghệ:
+- Chưa có phần mềm quản lý dược chuyên dụng phù hợp với quy mô và đặc thù của trạm y tế tuyến xã.
+- Thiếu công cụ cảnh báo tự động và hệ thống dữ liệu số để hỗ trợ ra quyết định.
+- Điều kiện hạ tầng mạng internet tại vùng miền núi còn hạn chế, khó triển khai các giải pháp phụ thuộc vào kết nối trực tuyến.
+
+f) Đặc thù vùng miền núi:
+- Địa hình hiểm trở, giao thông khó khăn, việc vận chuyển và bổ sung thuốc không thường xuyên.
+- Nhu cầu thuốc biến động theo mùa (mùa mưa tăng bệnh hô hấp, da liễu; mùa lạnh tăng bệnh tim mạch, cảm cúm).
+- Thiếu công cụ dự báo để lập kế hoạch dự trữ thuốc phù hợp, dẫn đến tình trạng thiếu thuốc cấp thiết hoặc thừa thuốc ít dùng.

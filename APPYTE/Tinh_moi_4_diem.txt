@@ -1,0 +1,9 @@
+TÍNH MỚI CỦA GIẢI PHÁP
+
+- Cảnh báo tự động 24/7 về thuốc hết hạn (30-90 ngày) và tồn kho thấp, hoạt động ngay cả khi điện thoại ở chế độ chờ - thay thế hoàn toàn việc kiểm tra thủ công phụ thuộc vào trí nhớ cá nhân.
+
+- Dự báo nhu cầu thuốc theo mùa đặc thù miền núi (mùa mưa tăng thuốc hô hấp/da liễu, mùa lạnh tăng thuốc cảm cúm/tim mạch) dựa trên phân tích dữ liệu lịch sử - tính năng độc đáo chưa có trong các phần mềm quản lý dược thông thường.
+
+- Hỗ trợ bệnh nhân cao tuổi, ít chữ vùng miền núi bằng công nghệ giọng nói: ghi âm lời dặn bác sĩ, tự động đọc hướng dẫn uống thuốc (TTS tiếng Việt), phản hồi hiệu quả điều trị - tạo vòng chăm sóc khép kín chưa có trong quy trình truyền thống.
+
+- Hoạt động offline hoàn toàn và chi phí triển khai gần bằng 0 (~200.000đ), chạy trên điện thoại Android có sẵn - phù hợp với điều kiện mạng yếu và ngân sách hạn chế tại trạm y tế xã vùng miền núi.

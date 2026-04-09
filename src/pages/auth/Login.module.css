@@ -1,0 +1,79 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  text-align: left;
+}
+
+.inputGroup {
+  width: 100%;
+}
+
+.errorAlert {
+  padding: var(--space-3);
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--color-danger);
+}
+
+.forgotPassword {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 0.875rem;
+}
+
+.submitBtn {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.registerLink {
+  text-align: center;
+  font-size: 0.875rem;
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.registerLink a {
+  font-weight: 600;
+}
+
+.splitRow {
+  display: flex;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.roleSelection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.roleLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.radioGroup {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.radioOption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.errorMessage {
+  font-size: 0.75rem;
+  color: var(--color-danger);
+}

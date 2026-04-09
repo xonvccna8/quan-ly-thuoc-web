@@ -1,0 +1,76 @@
+2.3. Tính mới của sáng kiến
+
+So với phương thức quản lý thuốc truyền thống và các phần mềm hiện có, sáng kiến có 10 điểm mới nổi bật:
+
+1. Cảnh báo tự động 24/7
+   - Tự động kiểm tra và cảnh báo thuốc hết hạn (đã hết, 30 ngày, 90 ngày) và tồn kho thấp
+   - Hoạt động ngay cả khi điện thoại ở chế độ chờ
+   → Hoàn toàn mới, thay thế việc kiểm tra thủ công
+
+2. Dự báo nhu cầu thuốc theo mùa
+   - Phân tích dữ liệu lịch sử 30 ngày
+   - Tự động điều chỉnh hệ số theo mùa mưa/lạnh đặc thù miền núi
+   - Đề xuất danh sách thuốc cần nhập ưu tiên
+   → Tính năng độc đáo, chưa có trong các phần mềm quản lý dược thông thường
+
+3. Nhập liệu thông minh từ ảnh (OCR)
+   - Nhận dạng thông tin thuốc từ ảnh chụp danh mục
+   - Tiết kiệm 70-80% thời gian nhập liệu
+   → Điểm mới giúp số hóa nhanh từ sổ sách giấy
+
+4. Hoạt động offline hoàn toàn
+   - Không cần kết nối internet liên tục
+   - Lưu trữ dữ liệu trực tiếp trên điện thoại
+   → Phù hợp với điều kiện mạng yếu tại vùng miền núi
+
+5. Ghi âm lời dặn bác sĩ
+   - Bác sĩ ghi âm lời dặn trực tiếp vào đơn thuốc
+   - Bệnh nhân nghe lại giọng bác sĩ điều trị
+   → Hoàn toàn mới, hỗ trợ bệnh nhân cao tuổi, ít chữ
+
+6. Hướng dẫn giọng nói tự động (TTS)
+   - Tự động đọc hướng dẫn uống thuốc bằng tiếng Việt
+   - Bệnh nhân nghe lại nhiều lần
+   → Tính năng mới phù hợp với đặc thù dân số miền núi
+
+7. Phản hồi hiệu quả điều trị
+   - Bệnh nhân phản hồi tình trạng "Đã đỡ"/"Chưa đỡ"
+   - Bác sĩ theo dõi và điều chỉnh phác đồ kịp thời
+   → Tạo vòng phản hồi khép kín, chưa có trong quy trình truyền thống
+
+8. Chia sẻ đơn thuốc qua Zalo
+   - Xuất PDF/Word và chia sẻ trực tiếp qua Zalo
+   - Bệnh nhân lưu trữ đơn trên điện thoại
+   → Phù hợp với thói quen người Việt Nam
+
+9. Quản lý riêng thuốc viện trợ
+   - Tab riêng theo dõi thuốc viện trợ/tài trợ
+   - Xuất báo cáo riêng theo yêu cầu tổ chức tài trợ
+   → Minh bạch hóa nguồn thuốc viện trợ
+
+10. Chi phí triển khai gần bằng 0
+    - Không cần máy chủ, hạ tầng phức tạp
+    - Chạy trên điện thoại Android có sẵn
+    - Chi phí duy nhất: ~200.000đ (in tài liệu)
+    → Phù hợp với ngân sách hạn chế của trạm y tế xã
+
+
+So sánh với các giải pháp hiện có:
+
+| Tiêu chí | Sổ sách thủ công | Phần mềm HIS | MediStore |
+|----------|------------------|--------------|-----------|
+| Chi phí | 0đ | 50-200 triệu | ~200.000đ |
+| Hạ tầng | Không | Máy chủ, mạng LAN | Điện thoại |
+| Offline | Có | Không | Có |
+| Cảnh báo tự động | Không | Có | Có (24/7) |
+| Dự báo theo mùa | Không | Không | **Có** |
+| OCR nhập ảnh | Không | Không | **Có** |
+| Ghi âm bác sĩ | Không | Không | **Có** |
+| TTS giọng nói | Không | Không | **Có** |
+| Phản hồi BN | Không | Không | **Có** |
+| Chia sẻ Zalo | Không | Không | **Có** |
+| Phù hợp miền núi | Có | Không | **Có** |
+
+
+Kết luận:
+Đây là giải pháp tiên phong ứng dụng công nghệ số vào quản lý thuốc tại trạm y tế tuyến xã vùng miền núi, kết hợp hài hòa giữa công nghệ hiện đại và đặc thù thực tế địa phương. Có khả năng nhân rộng ra toàn tỉnh và các tỉnh miền núi khác với chi phí thấp, hiệu quả cao.

@@ -1,0 +1,22 @@
+MỤC TIÊU CỦA GIẢI PHÁP
+
+Mục tiêu chung:
+- Chuyển đổi toàn bộ quy trình quản lý thuốc tại Trạm Y tế từ phương thức thủ công sang nền tảng số thông qua ứng dụng MediStore
+- Nâng cao hiệu quả, độ chính xác và an toàn trong công tác dược tại tuyến y tế cơ sở vùng miền núi
+
+Mục tiêu cụ thể:
+- Số hóa 100% danh mục thuốc đang lưu hành tại trạm trong tháng 1
+- Tự động hóa cảnh báo 100% thuốc sắp hết hạn (trong 30-90 ngày) và tồn kho thấp
+- Giảm thời gian kiểm kê kho từ 4-6 giờ xuống ≤ 15 phút (giảm ≥ 90%)
+- Giảm thời gian lập báo cáo từ 3-5 ngày xuống 15-30 phút (giảm ≥ 80%)
+- Triển khai dự báo nhu cầu thuốc theo mùa hàng tháng dựa trên dữ liệu lịch sử
+- Số hóa 100% đơn thuốc và lưu trữ điện tử trên hệ thống
+- Phân quyền sử dụng rõ ràng cho 100% nhân viên theo vai trò (Dược sĩ/Bác sĩ/Bệnh nhân)
+- Giảm tỷ lệ thuốc hết hạn bị hủy ≥ 60% so với trước khi áp dụng
+
+Mục tiêu về hiệu quả kinh tế - xã hội:
+- Tiết kiệm chi phí thuốc bị hủy do hết hạn ước tính ≥ 60%
+- Tiết kiệm 3-5 ngày công/tháng cho công tác thống kê, báo cáo
+- Nâng cao chất lượng phục vụ người dân vùng miền núi
+- Tăng độ tin cậy và minh bạch trong quản lý dược
+- Xây dựng mô hình trạm y tế thông minh, tiên phong trong chuyển đổi số

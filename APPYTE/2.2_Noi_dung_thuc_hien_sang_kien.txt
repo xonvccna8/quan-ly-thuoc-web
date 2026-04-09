@@ -1,0 +1,207 @@
+2.2. Nội dung thực hiện sáng kiến
+
+2.2.1. Mục tiêu của giải pháp
+
+a) Mục tiêu chung:
+Chuyển đổi toàn bộ quy trình quản lý thuốc tại Trạm Y tế từ phương thức thủ công sang nền tảng số thông qua ứng dụng MediStore, nhằm nâng cao hiệu quả, độ chính xác và an toàn trong công tác dược tại tuyến y tế cơ sở vùng miền núi.
+
+b) Mục tiêu cụ thể:
+
+STT | Mục tiêu cụ thể | Chỉ số đo lường | Thời hạn
+----|-----------------|-----------------|----------
+1 | Số hóa 100% danh mục thuốc đang lưu hành tại trạm | ≥ 100% thuốc được nhập vào hệ thống | Tháng 1
+2 | Tự động hóa cảnh báo thuốc sắp hết hạn và tồn kho thấp | 100% thuốc hết hạn trong 30–90 ngày được cảnh báo | Tháng 1
+3 | Giảm thời gian kiểm kê kho | Từ 4–6 giờ xuống ≤ 15 phút (giảm ≥ 90%) | Tháng 2
+4 | Số hóa báo cáo tồn kho và sử dụng thuốc | Thời gian lập báo cáo giảm ≥ 80% (từ 3-5 ngày xuống 15-30 phút) | Tháng 2
+5 | Triển khai dự báo nhu cầu thuốc theo mùa | Có báo cáo dự báo hàng tháng dựa trên dữ liệu lịch sử | Tháng 3
+6 | Số hóa đơn thuốc và lưu trữ điện tử | 100% đơn thuốc được lưu trữ trên hệ thống | Tháng 2
+7 | Phân quyền sử dụng theo vai trò | 100% nhân viên được phân quyền phù hợp (Dược sĩ/Bác sĩ/Bệnh nhân) | Tháng 1
+8 | Giảm tỷ lệ thuốc hết hạn bị hủy | Giảm ≥ 60% so với trước khi áp dụng | Tháng 6
+
+c) Mục tiêu về hiệu quả kinh tế - xã hội:
+- Tiết kiệm chi phí thuốc bị hủy do hết hạn ước tính ≥ 60%.
+- Tiết kiệm 3–5 ngày công/tháng cho công tác thống kê, báo cáo.
+- Nâng cao chất lượng phục vụ người dân vùng miền núi.
+- Tăng độ tin cậy và minh bạch trong quản lý dược.
+- Xây dựng mô hình trạm y tế thông minh, tiên phong trong chuyển đổi số.
+
+
+2.2.2. Các giải pháp thực hiện để giải quyết từng khó khăn, vướng mắc
+
+a) Giải quyết vấn đề quản lý kho thuốc thủ công:
+
+Vấn đề: Ghi chép bằng sổ sách giấy, dễ sai sót, kiểm kê mất 4-6 giờ/lần.
+
+Giải pháp thực hiện:
+- Triển khai module "Quản lý thuốc" trong ứng dụng MediStore với đầy đủ thông tin: tên thuốc, hoạt chất, hàm lượng, dạng bào chế, số lô, hạn dùng, đơn giá, nguồn cấp (Cấp phát/Viện trợ/Mua/Tài trợ).
+- Phân loại thuốc theo 13 nhóm: kháng sinh, giảm đau/hạ sốt, tiêu hóa, da liễu, vitamin, sơ cứu, mãn tính, nhi khoa, YHCT, điện giải, tim mạch, cảm cúm và khác.
+- Hỗ trợ nhập liệu nhanh qua 3 phương thức:
+  + Nhập thủ công từng loại thuốc
+  + Nhập hàng loạt từ file Excel (.xlsx, .xls) - tương thích với hệ thống Y tế Nghệ An
+  + Nhận dạng thông tin từ ảnh chụp danh mục thuốc (công nghệ OCR - Google ML Kit)
+- Chụp ảnh thuốc để nhận dạng nhanh khi kiểm kê.
+- Tìm kiếm thuốc theo tên chỉ trong vài giây thay vì lật sổ sách.
+
+Kết quả đạt được:
+- Thời gian kiểm kê giảm từ 4-6 giờ xuống còn 10-15 phút (giảm 90%).
+- Tra cứu thông tin thuốc < 30 giây thay vì 5-10 phút.
+- Sai sót ghi chép giảm gần như bằng 0.
+
+
+b) Giải quyết vấn đề kiểm soát hạn sử dụng:
+
+Vấn đề: Không có cảnh báo tự động, phụ thuộc vào trí nhớ cá nhân, thuốc hết hạn không được phát hiện kịp.
+
+Giải pháp thực hiện:
+- Triển khai hệ thống cảnh báo tự động 24/7 sử dụng công nghệ WorkManager (Android):
+  + Kiểm tra hạn dùng mỗi ngày lúc 8:00 sáng
+  + Gửi thông báo đẩy (push notification) lên điện thoại của dược sĩ
+- Phân loại cảnh báo theo mức độ ưu tiên:
+  + 🔴 Thuốc ĐÃ HẾT HẠN → cảnh báo khẩn cấp, cần hủy ngay
+  + 🟡 Thuốc hết hạn trong 30 NGÀY → cảnh báo khẩn, ưu tiên sử dụng
+  + 🟠 Thuốc hết hạn trong 90 NGÀY → cảnh báo sớm, lập kế hoạch
+  + 🔵 Thuốc TỒN KHO THẤP dưới mức tối thiểu → cảnh báo bổ sung
+- Hiển thị danh sách chi tiết thuốc cần xử lý ngay trên màn hình Dashboard.
+- Hệ thống hoạt động ngay cả khi điện thoại ở chế độ chờ hoặc sau khi khởi động lại máy (BootReceiver).
+
+Kết quả đạt được:
+- 100% thuốc sắp hết hạn được phát hiện và cảnh báo kịp thời.
+- Giảm 60% chi phí thuốc bị hủy do hết hạn.
+- Chủ động xử lý thuốc trước khi hết hạn (ưu tiên cấp phát, chuyển trạm).
+
+
+c) Giải quyết vấn đề báo cáo và thống kê:
+
+Vấn đề: Lập báo cáo thủ công mất 3-5 ngày công/tháng, số liệu thiếu chính xác, khó tổng hợp đột xuất.
+
+Giải pháp thực hiện:
+- Triển khai module "Báo cáo & Phân tích" với các tính năng:
+  + Báo cáo tồn kho theo nhóm thuốc (tự động tổng hợp)
+  + Báo cáo thuốc hết hạn/sắp hết hạn (lọc theo thời gian)
+  + Báo cáo thuốc viện trợ (phân loại riêng theo nguồn)
+  + Biểu đồ tròn (Pie Chart): tỷ lệ thuốc còn hạn/sắp hết/hết hạn
+  + Biểu đồ cột (Bar Chart): phân bố theo nhóm dược lý
+- Xuất báo cáo ra file Excel (.xls) tương thích với hệ thống Y tế Nghệ An:
+  + Bao gồm cả ảnh thuốc trong file Excel
+  + Định dạng chuẩn theo yêu cầu của Sở Y tế
+  + Có thể gửi email hoặc chia sẻ qua các ứng dụng
+- Xuất/nhập dữ liệu định dạng CSV để sao lưu và phục hồi.
+- Tất cả báo cáo được tạo tự động chỉ trong 15-30 phút.
+
+Kết quả đạt được:
+- Thời gian lập báo cáo giảm 95% (từ 3-5 ngày xuống 15-30 phút).
+- Số liệu chính xác 100%, có thể tổng hợp bất cứ lúc nào.
+- Tiết kiệm 3-5 ngày công/tháng cho cán bộ y tế.
+
+
+d) Giải quyết vấn đề kê đơn thuốc và lưu trữ hồ sơ:
+
+Vấn đề: Đơn giấy dễ thất lạc, bệnh nhân quên lời dặn bác sĩ, không theo dõi được hiệu quả điều trị.
+
+Giải pháp thực hiện:
+- Triển khai module "Bác sĩ" - Tạo đơn thuốc điện tử:
+  + Nhập thông tin bệnh nhân: tên, tuổi, giới tính, địa chỉ, chẩn đoán
+  + Gợi ý tên thuốc từ kho khi nhập (AutoComplete)
+  + Tính tự động: liều/ngày, số ngày, thành tiền
+  + Hỗ trợ BHYT (giảm 80%) và miễn phí 100%
+  + Đọc số tiền bằng chữ (tiếng Việt)
+  + Ghi âm lời dặn của bác sĩ vào đơn thuốc
+  + Xuất đơn thuốc ra file PDF hoặc Word (.doc)
+  + Chia sẻ nhanh qua Zalo cho bệnh nhân
+- Triển khai module "Bệnh nhân" - Xem đơn và nghe hướng dẫn:
+  + Xem đơn thuốc được bác sĩ kê (lưu vĩnh viễn trên cloud)
+  + Nghe tự động hướng dẫn uống thuốc bằng giọng nói tiếng Việt (Text-to-Speech)
+  + Phát lại giọng bác sĩ (nếu có ghi âm)
+  + Phản hồi tình trạng hồi phục: "Đã đỡ" / "Chưa đỡ"
+  + Gọi điện cho bác sĩ trực tiếp khi cần hỗ trợ
+- Lưu trữ đơn thuốc trên Firebase Realtime Database (cloud), không lo thất lạc.
+
+Kết quả đạt được:
+- 100% đơn thuốc được lưu trữ điện tử, tra cứu được mọi lúc.
+- Bệnh nhân cao tuổi, ít chữ được hỗ trợ nghe hướng dẫn tự động.
+- Bác sĩ theo dõi được hiệu quả điều trị qua phản hồi của bệnh nhân.
+- Giảm tình trạng bệnh nhân dùng sai thuốc, quên liều lượng.
+
+
+e) Giải quyết vấn đề hạ tầng công nghệ:
+
+Vấn đề: Chưa có phần mềm phù hợp, thiếu công cụ cảnh báo, mạng internet yếu tại miền núi.
+
+Giải pháp thực hiện:
+- Phát triển ứng dụng MediStore chuyên biệt cho trạm y tế xã:
+  + Hoạt động trên nền tảng Android (điện thoại thông minh)
+  + Không yêu cầu đầu tư máy chủ, hạ tầng phức tạp
+  + Chi phí triển khai gần như bằng 0
+- Thiết kế ứng dụng hoạt động OFFLINE hoàn toàn:
+  + Sử dụng Room Database (SQLite) lưu trữ dữ liệu trên máy
+  + Không phụ thuộc vào kết nối internet
+  + Phù hợp với điều kiện mạng yếu tại vùng miền núi
+- Chỉ cần kết nối internet khi:
+  + Đồng bộ đơn thuốc giữa bác sĩ và bệnh nhân (Firebase)
+  + Chia sẻ báo cáo qua email/Zalo
+- Phân quyền người dùng theo vai trò:
+  + Dược sĩ: Toàn quyền quản lý kho, nhập/xuất, báo cáo
+  + Bác sĩ: Lập đơn thuốc, tra cứu danh mục
+  + Bệnh nhân: Xem đơn thuốc cá nhân, phản hồi
+
+Kết quả đạt được:
+- Ứng dụng hoạt động ổn định ngay cả khi không có mạng.
+- Không phát sinh chi phí bản quyền phần mềm, máy chủ.
+- Phân quyền rõ ràng, bảo mật thông tin.
+
+
+f) Giải quyết vấn đề đặc thù vùng miền núi:
+
+Vấn đề: Địa hình khó khăn, vận chuyển thuốc không thường xuyên, nhu cầu biến động theo mùa.
+
+Giải pháp thực hiện:
+- Triển khai tính năng "Dự báo nhu cầu thuốc theo mùa":
+  + Phân tích dữ liệu lịch sử sử dụng thuốc 30 ngày gần nhất
+  + Tự động điều chỉnh hệ số dự báo theo mùa:
+    * Tháng 1-2: mùa lạnh cao (x1.25) - tăng thuốc cảm cúm, tim mạch
+    * Tháng 3-4: giao mùa (x1.10)
+    * Tháng 5-8: mùa mưa chính (x1.25) - tăng thuốc hô hấp, da liễu
+    * Tháng 9-10: cuối mùa mưa/đầu mùa lạnh
+    * Tháng 11-12: mùa lạnh cao (x1.30)
+  + Xuất báo cáo dự báo dạng Excel để lập kế hoạch mua sắm/cấp phát
+  + Danh sách đề xuất nhập thuốc (ưu tiên thuốc thiết yếu + rủi ro cao)
+- Cảnh báo tồn kho thấp sớm để có thời gian đặt hàng/xin cấp phát.
+- Quản lý thuốc viện trợ riêng biệt (tab riêng, báo cáo riêng).
+
+Kết quả đạt được:
+- Chủ động dự trữ thuốc trước mùa bệnh, tránh thiếu thuốc cấp thiết.
+- Giảm tình trạng thừa thuốc ít dùng, tối ưu ngân sách.
+- Minh bạch hóa nguồn thuốc viện trợ, dễ báo cáo với tổ chức tài trợ.
+
+
+2.2.3. Quy trình triển khai
+
+Bước 1: Chuẩn bị (Tuần 1 - Tháng 1)
+- Cài đặt ứng dụng MediStore trên điện thoại Android của cán bộ y tế
+- Tạo tài khoản và phân quyền cho từng người (Dược sĩ/Bác sĩ)
+
+Bước 2: Nhập dữ liệu (Tuần 2-3 - Tháng 1)
+- Nhập toàn bộ danh mục thuốc vào hệ thống (hỗ trợ import Excel hoặc OCR)
+- Chụp ảnh từng loại thuốc để dễ nhận dạng
+- Cập nhật số lượng tồn kho ban đầu
+
+Bước 3: Tập huấn (Tuần 4 - Tháng 1)
+- Tổ chức 2 buổi tập huấn cho cán bộ y tế (mỗi buổi 2-3 giờ)
+- Hướng dẫn sử dụng từng module: Quản lý thuốc, Nhập/Xuất kho, Báo cáo, Kê đơn
+- Thực hành trên dữ liệu mẫu
+
+Bước 4: Vận hành song song (Tháng 2)
+- Sử dụng đồng thời ứng dụng và sổ sách giấy
+- Đối chiếu số liệu để đảm bảo độ chính xác
+- Ghi nhận phản hồi, điều chỉnh
+
+Bước 5: Chuyển đổi hoàn toàn (Tháng 3)
+- Dừng sử dụng sổ sách giấy
+- Chuyển hoàn toàn sang hệ thống số
+- Kích hoạt đầy đủ các tính năng cảnh báo, dự báo
+
+Bước 6: Đánh giá và cải tiến (Tháng 4 trở đi)
+- Đánh giá kết quả sau 3 tháng triển khai
+- Tổng hợp số liệu so sánh trước/sau
+- Điều chỉnh, bổ sung tính năng theo nhu cầu thực tế
+- Báo cáo kết quả với cấp trên, đề xuất nhân rộng

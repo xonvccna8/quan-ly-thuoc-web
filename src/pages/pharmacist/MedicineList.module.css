@@ -1,0 +1,84 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.title {
+  margin-bottom: var(--space-1);
+}
+
+.subtitle {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.addBtn {
+  gap: var(--space-2);
+}
+
+.filters {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.searchBox {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  z-index: 1;
+}
+
+.searchInput {
+  padding-left: 2.5rem !important;
+}
+
+.medName {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.medDetails {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+.badges {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: flex-start;
+}
+
+.textDanger {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.loading {
+  padding: var(--space-8);
+  text-align: center;
+  color: var(--color-primary);
+}
+
+.error {
+  padding: var(--space-8);
+  text-align: center;
+  color: var(--color-danger);
+}
