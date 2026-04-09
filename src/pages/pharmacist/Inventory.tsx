@@ -6,15 +6,18 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useMedicines } from '../../hooks/useMedicines';
 import { medicineService } from '../../services/medicineService';
 import { transactionService } from '../../services/transactionService';
+import { patientService } from '../../services/patientService';
+import { userService } from '../../services/userService';
 import styles from './Inventory.module.css';
 import { format } from 'date-fns';
-import type { StockTransaction, Medicine } from '../../types';
+import type { StockTransaction, Medicine, User } from '../../types';
 
 export const Inventory: React.FC = () => {
   const { userData } = useAuth();
   const { data: medicines } = useMedicines();
   const [isProcessing, setIsProcessing] = useState(false);
   const [transactions, setTransactions] = useState<StockTransaction[]>([]);
+  const [patients, setPatients] = useState<User[]>([]);
 
   // Modal control states
   const [showModal, setShowModal] = useState(false);
@@ -22,11 +25,13 @@ export const Inventory: React.FC = () => {
     medicineId: '',
     type: 'import' as 'import' | 'export',
     quantity: '',
-    reason: ''
+    reason: '',
+    patientId: ''
   });
 
   useEffect(() => {
     loadTransactions();
+    userService.getPatients().then(setPatients);
   }, []);
 
   const loadTransactions = async () => {
@@ -131,10 +136,27 @@ export const Inventory: React.FC = () => {
         userData?.displayName || 'Dược sĩ',
         formData.reason || (formData.type === 'import' ? 'Nhập bổ sung thủ công' : 'Xuất kho sử dụng')
       );
+
+      // Create electronic prescription if exported to a patient
+      if (formData.type === 'export' && formData.patientId) {
+        const selectedMed = medicines?.find(m => m.id === formData.medicineId);
+        await patientService.createPrescription({
+          patientId: formData.patientId,
+          prescribedDate: new Date(),
+          items: [{
+            medicineId: formData.medicineId,
+            name: selectedMed?.name || 'Tên thuốc chưa rõ',
+            quantity: Number(formData.quantity),
+            instructions: formData.reason || 'Sử dụng theo chỉ định y tế'
+          }],
+          notes: 'Được cấp phát trực tiếp từ Kho',
+          status: 'active'
+        });
+      }
       
       alert(`Đã ${formData.type === 'import' ? 'NHẬP' : 'XUẤT'} kho thành công!`);
       setShowModal(false);
-      setFormData({ medicineId: '', type: 'import', quantity: '', reason: '' });
+      setFormData({ medicineId: '', type: 'import', quantity: '', reason: '', patientId: '' });
       loadTransactions();
     } catch (err: any) {
       alert(`Thất bại: ${err.message}`);
@@ -255,6 +277,23 @@ export const Inventory: React.FC = () => {
                     ))}
                   </select>
                 </div>
+                
+                {formData.type === 'export' && (
+                  <div className={styles.formGroup}>
+                    <label>Người nhận (Bệnh nhân điện tử)</label>
+                    <select 
+                      className={styles.select} 
+                      value={formData.patientId}
+                      onChange={e => setFormData({...formData, patientId: e.target.value})}
+                    >
+                      <option value="">-- Cấp phát tự do (Không lưu hồ sơ) --</option>
+                      {patients.map(p => (
+                        <option key={p.uid} value={p.uid}>{p.displayName} ({p.email})</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
                 <div className={styles.formGroup}>
                   <label>Số lượng (*)</label>
                   <input 
