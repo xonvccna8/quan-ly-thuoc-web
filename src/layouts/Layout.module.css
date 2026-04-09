@@ -154,11 +154,13 @@
 
 .sidebar {
   width: 260px;
-  background-color: var(--color-surface);
-  border-right: 1px solid var(--color-border);
+  background: linear-gradient(180deg, #0f172a 0%, #00363a 100%);
+  color: rgba(255, 255, 255, 0.9);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  box-shadow: 4px 0 15px rgba(0,0,0,0.05);
 }
 
 .sidebarHeader {
@@ -179,7 +181,7 @@
 .brandName {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: #ffffff;
   letter-spacing: 0.5px;
 }
 
@@ -197,21 +199,21 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-6);
-  color: var(--color-text-secondary);
+  color: rgba(255, 255, 255, 0.6);
   font-weight: 500;
   transition: all var(--transition-fast);
 }
 
 .navItem:hover {
-  background-color: var(--color-background);
-  color: var(--color-text-primary);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
   text-decoration: none;
 }
 
 .navItem.active {
-  background-color: var(--color-primary-light);
-  color: var(--color-primary);
-  border-right: 3px solid var(--color-primary);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #a7f3d0; /* Emerald extremely light */
+  border-right: 3px solid #10b981;
 }
 
 .sidebarFooter {
@@ -250,7 +252,7 @@
 .userName {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--color-text-primary);
+  color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -297,8 +299,8 @@
     right: 0;
     z-index: 100;
     border-right: none;
-    border-top: 1px solid var(--color-border);
-    background: rgba(255, 255, 255, 0.95);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    background: linear-gradient(90deg, #0f172a 0%, #00363a 100%);
     backdrop-filter: blur(10px);
   }
   .sidebarHeader {

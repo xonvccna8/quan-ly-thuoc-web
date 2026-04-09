@@ -1,5 +1,10 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
+import { useMedicines } from '../../hooks/useMedicines';
+import { transactionService } from '../../services/transactionService';
+import type { StockTransaction } from '../../types';
+import { format } from 'date-fns';
+import { Timestamp } from 'firebase/firestore';
 import styles from './Dashboard.module.css';
 
 // SVG Icons cho nhẹ và không cần cài thư viện ngoài
@@ -35,6 +40,35 @@ export const PharmacistDashboard: React.FC = () => {
   const { userData } = useAuth();
   const userName = userData?.displayName || "Dược sĩ";
 
+  const { data: medicines } = useMedicines();
+  const [transactions, setTransactions] = useState<StockTransaction[]>([]);
+
+  useEffect(() => {
+    transactionService.getRecentTransactions().then(setTransactions);
+  }, []);
+
+  const totalMeds = medicines?.length || 0;
+  const lowStockCount = medicines?.filter(m => m.quantity <= (m.minStockLevel || 10)).length || 0;
+
+  const threeMonthsMs = 90 * 24 * 60 * 60 * 1000;
+  const nowMs = Date.now();
+  const expiringMedsCount = medicines?.filter(m => {
+    try {
+      const expMs = (m.expiryDate as any)?.toMillis ? (m.expiryDate as any).toMillis() : new Date(m.expiryDate).getTime();
+      if (!expMs || isNaN(expMs)) return false;
+      return expMs > nowMs && (expMs - nowMs) <= threeMonthsMs;
+    } catch { return false; }
+  }).length || 0;
+
+  const todayTransactionsCount = transactions.filter(t => {
+    try {
+      const tMs = (t.date as any)?.toMillis ? (t.date as any).toMillis() : new Date(t.date as any).getTime();
+      const tDate = new Date(tMs);
+      const now = new Date();
+      return tDate.getDate() === now.getDate() && tDate.getMonth() === now.getMonth() && tDate.getFullYear() === now.getFullYear();
+    } catch { return false; }
+  }).length;
+
   return (
     <div className={styles.dashboardContainer}>
       <header className={styles.header}>
@@ -52,7 +86,7 @@ export const PharmacistDashboard: React.FC = () => {
           </div>
           <div className={styles.statInfo}>
             <span className={styles.statLabel}>Tổng mã thuốc (Kho)</span>
-            <span className={styles.statValue}>1,280</span>
+            <span className={styles.statValue}>{totalMeds}</span>
           </div>
         </div>
 
@@ -62,7 +96,7 @@ export const PharmacistDashboard: React.FC = () => {
           </div>
           <div className={styles.statInfo}>
             <span className={styles.statLabel}>Sắp hết hạn (Dưới 3 tháng)</span>
-            <span className={styles.statValue}>15</span>
+            <span className={styles.statValue}>{expiringMedsCount}</span>
           </div>
         </div>
 
@@ -72,7 +106,7 @@ export const PharmacistDashboard: React.FC = () => {
           </div>
           <div className={styles.statInfo}>
             <span className={styles.statLabel}>Sắp hết hàng (Cần nhập)</span>
-            <span className={styles.statValue}>8</span>
+            <span className={styles.statValue}>{lowStockCount}</span>
           </div>
         </div>
 
@@ -82,7 +116,7 @@ export const PharmacistDashboard: React.FC = () => {
           </div>
           <div className={styles.statInfo}>
             <span className={styles.statLabel}>Luồng nhập/xuất (Hôm nay)</span>
-            <span className={styles.statValue}>+42</span>
+            <span className={styles.statValue}>{(todayTransactionsCount > 0 ? '+' : '')}{todayTransactionsCount}</span>
           </div>
         </div>
       </section>
@@ -110,27 +144,25 @@ export const PharmacistDashboard: React.FC = () => {
             <h2>Hoạt động gần đây</h2>
           </div>
           <ul className={styles.recentList}>
-            <li className={styles.recentItem}>
-              <div className={styles.recentIcon}><Icons.Pill /></div>
-              <div className={styles.recentDetails}>
-                <p>Xuất kho <strong>Paracetamol 500mg</strong></p>
-                <span>5 phút trước • Bệnh nhân: Trần Văn T.</span>
-              </div>
-            </li>
-            <li className={styles.recentItem}>
-              <div className={styles.recentIcon}><Icons.Box /></div>
-              <div className={styles.recentDetails}>
-                <p>Nhập kho <strong>Thuốc ho Bổ Phế</strong></p>
-                <span>2 tiếng trước • Số lượng: 50 hộp</span>
-              </div>
-            </li>
-            <li className={styles.recentItem}>
-              <div className={styles.recentIcon}><Icons.Warning /></div>
-              <div className={styles.recentDetails}>
-                <p>Cảnh báo: <strong>Amoxicillin</strong> sắp hết</p>
-                <span>Hôm qua • Tồn kho: 3 vỉ</span>
-              </div>
-            </li>
+            {transactions.length === 0 ? (
+               <li className={styles.recentItem}>
+                  <div style={{ color: '#94a3b8', padding: '1rem 0' }}>Chưa có giao dịch nào được ghi nhận.</div>
+               </li>
+            ) : transactions.slice(0, 5).map(t => (
+              <li key={t.id} className={styles.recentItem}>
+                <div className={`${styles.recentIcon} ${t.type === 'import' ? styles.iconSuccess : styles.iconWarning}`}>
+                  {t.type === 'import' ? <Icons.Box /> : <Icons.Pill />}
+                </div>
+                <div className={styles.recentDetails}>
+                  <p>{t.type === 'import' ? 'Nhập kho' : 'Xuất kho'} ID: <strong>{t.medicineId.substring(0, 6).toUpperCase()}</strong></p>
+                  <span>
+                    {(t.date as any)?.toDate 
+                      ? format((t.date as any).toDate(), 'HH:mm dd/MM') 
+                      : 'N/A'} • {t.type === 'import' ? '+' : '-'}{t.quantityDelta} {t.reason ? `(${t.reason})` : ''}
+                  </span>
+                </div>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
