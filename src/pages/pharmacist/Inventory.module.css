@@ -235,3 +235,18 @@
   cursor: pointer;
   font-weight: 600;
 }
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .actionGrid {
+    grid-template-columns: 1fr;
+  }
+  .modalContent {
+    max-width: 95%;
+    margin: var(--space-4);
+  }
+}
