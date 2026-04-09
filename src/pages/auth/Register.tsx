@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { doc, setDoc, Timestamp } from 'firebase/firestore';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { auth, db } from '../../config/firebase';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
@@ -15,7 +15,7 @@ const registerSchema = z.object({
   email: z.string().email({ message: "Email không hợp lệ" }),
   password: z.string().min(6, { message: "Mật khẩu tối thiểu 6 ký tự" }),
   confirmPassword: z.string(),
-  role: z.enum(['pharmacist', 'patient'], {
+  role: z.enum(["pharmacist", "patient"] as const, {
     invalid_type_error: "Vui lòng chọn phân quyền",
     required_error: "Vui lòng chọn phân quyền",
   }),
@@ -27,7 +27,6 @@ const registerSchema = z.object({
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
 export const Register: React.FC = () => {
-  const navigate = useNavigate();
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
