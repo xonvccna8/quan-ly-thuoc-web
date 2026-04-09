@@ -15,10 +15,7 @@ const registerSchema = z.object({
   email: z.string().email({ message: "Email không hợp lệ" }),
   password: z.string().min(6, { message: "Mật khẩu tối thiểu 6 ký tự" }),
   confirmPassword: z.string(),
-  role: z.enum(["pharmacist", "patient"] as const, {
-    invalid_type_error: "Vui lòng chọn phân quyền",
-    required_error: "Vui lòng chọn phân quyền",
-  }),
+  role: z.enum(["pharmacist", "patient"] as const),
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Mật khẩu xác nhận không khớp",
   path: ["confirmPassword"],
